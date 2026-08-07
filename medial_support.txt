@@ -17,7 +17,7 @@ Locker Pro is a desktop security application built for anyone who wants genuine 
 
 Unlocking is just as simple: enter your PIN, and Locker Pro restores every file name, decrypts your data, and makes the folder visible again. The app adds a hard safety net too — three failed PIN attempts trigger a 300-second cooldown, so brute-force guessing is effectively blocked. Built-in audit logging records every lock and unlock event, and crash recovery state files let you resume an interrupted operation instead of losing progress.
 
-Locker Pro also integrates directly into Windows: right-click any folder to lock or unlock it from the context menu. The dark, modern interface follows a clean card-based design with a brand-new custom app icon — a navy rounded tile with a glowing blue-to-cyan padlock — that is fast, keyboard friendly, and easy for anyone to use. And because your software should stay current, Locker Pro checks for updates automatically and can install new versions in one click via Git-based release delivery.
+Locker Pro also integrates directly into Windows: right-click any folder to lock or unlock it from the context menu. The dark, modern interface follows a clean card-based design with a brand-new custom app icon — a navy rounded tile with a glowing blue-to-cyan padlock — that is fast, keyboard friendly, and easy for anyone to use. And because your software should stay current, the "Check for Updates" button sits right in the header, so Locker Pro can fetch and install new versions in one click via Git-based release delivery.
 
 Whether you want to protect documents, photos, financial records, or personal projects, Locker Pro keeps your world private — with security strong enough for sensitive data and a UI simple enough for everyone.
 

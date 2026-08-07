@@ -324,6 +324,23 @@ class LockerFrame(ctk.CTkFrame):
         )
         self.subtitle_label.pack(anchor="w")
 
+        self.update_btn = ctk.CTkButton(
+            self.title_frame,
+            text="🔄  Check for Updates",
+            fg_color=COLORS["bg_card_hover"],
+            hover_color=COLORS["border"],
+            text_color=COLORS["text_secondary"],
+            font=ctk.CTkFont(family="Segoe UI", size=9),
+            height=22,
+            corner_radius=7,
+            command=lambda: self.start_update_check(silent=False)
+        )
+        self.update_btn.pack(anchor="w", pady=(5, 0))
+
+        self.update_dialog = None
+        self.update_info = None
+        self.after(1500, lambda: self.start_update_check(silent=True))
+
         # ===== NOTIFICATION BAR =====
         self.NOTIF_COLORS = {
             "success": {"bg": "#0a2e1a", "border": COLORS["success"], "icon": "✅"},
@@ -564,27 +581,6 @@ class LockerFrame(ctk.CTkFrame):
             command=self.remove_shell_integration
         )
         self.shell_remove_btn.pack(fill="x", padx=14, pady=(0, 14))
-
-        # -- Update --
-        self.update_divider = ctk.CTkFrame(self.right_panel, fg_color=COLORS["border"], height=1)
-        self.update_divider.pack(fill="x", padx=14, pady=(0, 8))
-
-        self.update_btn = ctk.CTkButton(
-            self.right_panel,
-            text="🔄  Check for Updates",
-            fg_color=COLORS["bg_card_hover"],
-            hover_color=COLORS["border"],
-            text_color=COLORS["text_secondary"],
-            font=ctk.CTkFont(family="Segoe UI", size=10),
-            height=28,
-            corner_radius=8,
-            command=lambda: self.start_update_check(silent=False)
-        )
-        self.update_btn.pack(fill="x", padx=14, pady=(0, 14))
-
-        self.update_dialog = None
-        self.update_info = None
-        self.after(1500, lambda: self.start_update_check(silent=True))
 
     # ===== Directory Tree Setup =====
     def build_directory_tree(self):

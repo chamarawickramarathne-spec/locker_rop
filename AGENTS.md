@@ -21,6 +21,10 @@
 - Log file: `locker_pro.log` beside the executable.
 
 ## Modification History
+### Mod [10] — Update Button Moved to Header (2026-08-08)
+- "🔄 Check for Updates" moved from the right panel (below Shell Integration) to the header, directly under the "Secure Your Files" subtitle.
+- Smaller button (font 9, height 22) to fit the title area.
+
 ### Mod [9] — Brand New App Icon + media/ Folder (2026-08-08) — released as v1.0.1
 - Generated `media/app_icon.ico` (16–256px) and `media/app_logo.png` (1024px) programmatically: navy rounded tile, blue→cyan gradient padlock, metallic shackle, keyhole, glow + gloss (palette from COLORS).
 - PyInstaller spec now embeds the icon (`icon='media/app_icon.ico'`); exe no longer uses the default bootloader icon.

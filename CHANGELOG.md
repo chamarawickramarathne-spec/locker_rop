@@ -10,6 +10,16 @@
 
 ---
 
+## UI Adjustment (2026-08-08)
+### [10] Update Button Moved to Header
+**Files changed:** `folder_locker_gui.py`
+
+- The "🔄 Check for Updates" button was removed from the right panel (where it sat below Shell Integration) and moved to the header area, directly under the "Secure Your Files • v1.0.1" subtitle.
+- Resized to fit the title area (font size 9, height 22, corner radius 7).
+- Update dialog/state initialization and the 1.5s silent auto-check moved along with the button.
+
+---
+
 ## New App Icon (2026-08-08) — released as v1.0.1
 ### [9] Brand New App Icon + media/ Folder
 **Files changed:** `folder_locker_gui.py`, `folder_locker_gui.spec`, `2607132059.jpeg` (moved)

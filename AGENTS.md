@@ -1,0 +1,59 @@
+# Locker Pro — AGENTS.md (App Modification Memory)
+
+## App Info
+- **Name:** Locker Pro
+- **Entry point:** `folder_locker_gui.py`
+- **Core module:** `secure_lock.py` (CLI variant)
+- **Update module:** `update_checker.py`
+- **Current version:** 1.0.0 (Git tag: `v1.0.0`)
+- **Repository:** https://github.com/chamarawickramarathne-spec/locker_rop
+- **Update delivery:** GitHub Releases (git tags) — auto-check on launch + manual button
+- **Encryption:** AES-256-GCM (PBKDF2-SHA256, 100k iters) with Fernet fallback
+- **Python:** 3.14.6  |  **PyInstaller:** 6.21.0
+- **Build:** `python -m PyInstaller folder_locker_gui.spec --clean`
+- **Output:** `dist/Locker Pro.exe`
+
+## Build Rules (from global instructions)
+- Windows app: build exe after every modification.
+- Keep CHANGELOG.md and this file in sync with every mod.
+- After every modification rebuild `medial_support.txt` (marketing set).
+- Single-instance mutex: `Local\LockerPro_SingleInstance`.
+- Log file: `locker_pro.log` beside the executable.
+
+## Modification History
+### Mod [8] — v1.0.0 · Git-Based Auto-Update (2026-08-08)
+- New `update_checker.py`: APP_VERSION, GitHub `releases/latest` check, semver compare, `urllib` download with progress, elevated `updater.bat` (kill → swap exe → relaunch → self-delete).
+- GUI: version shown in subtitle; "Check for Updates" button; silent auto-check ~1.5s after launch; update dialog with release notes + progress bar.
+- Git repo initialized, tagged `v1.0.0`, pushed; exe attached to GitHub Release.
+
+### Mod [7] — Backward Compatibility: Fernet → AESGCM Fallback (2026-07-31)
+- `decrypt_file()` / `restore_names_for_unlock()` try AESGCM first, fall back to Fernet.
+- Imports added: `base64`, `cryptography.fernet.Fernet`. Same KDF for both formats.
+
+### Mod [6] — Crash Recovery (2026-07-30)
+- State file `.locker_state` inside target folder; written on start, updated per file, deleted on success.
+- `write_state_file()` / `read_state_file()` / `delete_state_file()`.
+
+### Mod [5] — Selective File Locking (2026-07-30)
+- Optional per-file selection; only selected files encrypted/renamed; folder not hidden in selective mode.
+- Mapping entries gained `"locked": true` field.
+
+### Mod [4] — Windows Shell Integration (2026-07-30)
+- Context-menu entries under `HKCR\Directory\shell\LockerProLock` / `LockerProUnlock`.
+- CLI args: `--install-shell`, `--remove-shell`, `--lock`, `--unlock`. Elevated via `ShellExecuteW(runas)`.
+
+### Mod [3] — Drag-and-Drop + Browse Button (2026-07-30, REMOVED in mod 0)
+- `tkinterdnd2` optional support; browse via `filedialog`. Both removed later.
+
+### Mod [2] — Audit Logging (2026-07-30)
+- `locker_pro.log`; event types LOCK/UNLOCK/.../COOLDOWN/RECOVERY.
+
+### Mod [1] — AES-256 Encryption Upgrade (2026-07-30)
+- Fernet (AES-128) → AESGCM (AES-256-GCM). New file format `salt(16)+nonce(12)+ciphertext`. BREAKING for old locks (mitigated by mod 7).
+
+### Mod [0] — UI Cleanup (2026-07-30)
+- Removed: Recent Folders, Browse button, Drag-and-Drop, history/recovery dialogs.
+
+## Notes
+- Logo: `2607132059.jpeg` bundled via spec `datas`. Media folder not yet created — logo kept in root to preserve build datas path.
+- Backup files, test folders, and `Locker Pro - Sell/` are git-ignored.

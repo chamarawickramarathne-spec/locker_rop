@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+build/
+dist/
+*.log
+history.json
+New Text Document.txt
+test_folder/
+testsafety/
+Locker Pro - Sell/
+folder_locker_gui - Backup*.py
+.DS_Store
+Thumbs.db

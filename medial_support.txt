@@ -1,0 +1,52 @@
+Locker Pro — Marketing Support Set (rebuilt after every modification)
+
+================================================================
+1. TITLE
+================================================================
+Locker Pro — AES-256 Folder Locking & File Encryption for Windows
+
+================================================================
+2. SHORT DESCRIPTION
+================================================================
+Locker Pro is a sleek Windows app that locks and hides entire folders with AES-256-GCM encryption and a secret PIN, keeping your private files invisible and unreadable to anyone else.
+
+================================================================
+3. LONG DESCRIPTION
+================================================================
+Locker Pro is a desktop security application built for anyone who wants genuine privacy on their own Windows PC. With a single click you can lock an entire folder — or just selected files inside it — using military-grade AES-256-GCM encryption derived from your secret PIN. Locked files are encrypted in place and renamed to meaningless tokens, and the whole folder is hidden from Explorer so even prying eyes cannot see it exists.
+
+Unlocking is just as simple: enter your PIN, and Locker Pro restores every file name, decrypts your data, and makes the folder visible again. The app adds a hard safety net too — three failed PIN attempts trigger a 300-second cooldown, so brute-force guessing is effectively blocked. Built-in audit logging records every lock and unlock event, and crash recovery state files let you resume an interrupted operation instead of losing progress.
+
+Locker Pro also integrates directly into Windows: right-click any folder to lock or unlock it from the context menu. The dark, modern interface follows a clean card-based design that is fast, keyboard friendly, and easy for anyone to use. And because your software should stay current, Locker Pro checks for updates automatically and can install new versions in one click via Git-based release delivery.
+
+Whether you want to protect documents, photos, financial records, or personal projects, Locker Pro keeps your world private — with security strong enough for sensitive data and a UI simple enough for everyone.
+
+================================================================
+4. FACEBOOK POST TEXT
+================================================================
+🔒 Keep your private files truly private — Locker Pro encrypts entire folders with AES-256-GCM and hides them from Explorer with a single click. Set your PIN, lock, done. Unlock anytime, right-click from the context menu, and even protect only selected files. Three wrong attempts? A 5-minute cooldown locks the app down. Built for Windows, updated automatically. Your files, your rules. 🔐
+
+#LockerPro #FileSecurity #Encryption #Privacy #WindowsApps
+
+================================================================
+5. TAGS (10)
+================================================================
+#LockerPro
+#FolderLocker
+#FileEncryption
+#AES256
+#PrivacyProtection
+#CyberSecurity
+#WindowsApp
+#DataSecurity
+#EncryptYourFiles
+#SecureYourData
+
+================================================================
+6. IMAGE PROMPTS (5)
+================================================================
+1. "A large metallic padlock with glowing blue circuits on a dark navy background, cinematic studio lighting, high detail, technology product poster, dramatic depth of field"
+2. "A sleek modern dark-themed software UI mockup of a folder locker app with a bright blue accent color and a security shield icon, floating on a dark gradient background, clean flat design"
+3. "A digital shield with a countdown timer of 5:00 glowing in red, surrounded by encrypted binary code streams, dark cybersecurity theme, neon blue and red highlights"
+4. "Split-screen mockup showing a messy folder full of documents on the left and the same files locked behind a glowing blue padlock on the right, dark theme, high contrast"
+5. "Three-step illustrated icons: a folder, a key turning, and an open padlock with a checkmark, arranged horizontally on a dark navy card with blue glow accents, minimal vector style"

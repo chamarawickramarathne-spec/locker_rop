@@ -10,7 +10,7 @@
 
 ---
 
-## UI Adjustment (2026-08-08)
+## UI Adjustment (2026-08-08) — released as v1.0.2
 ### [10] Update Button Moved to Header
 **Files changed:** `folder_locker_gui.py`
 

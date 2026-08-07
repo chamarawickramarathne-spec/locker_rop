@@ -5,7 +5,7 @@
 - **Entry point:** `folder_locker_gui.py`
 - **Core module:** `secure_lock.py` (CLI variant)
 - **Update module:** `update_checker.py`
-- **Current version:** 1.0.1 (Git tag: `v1.0.1`)
+- **Current version:** 1.0.2 (Git tag: `v1.0.2`)
 - **Repository:** https://github.com/chamarawickramarathne-spec/locker_rop
 - **Update delivery:** GitHub Releases (git tags) — auto-check on launch + manual button
 - **Encryption:** AES-256-GCM (PBKDF2-SHA256, 100k iters) with Fernet fallback
@@ -21,7 +21,7 @@
 - Log file: `locker_pro.log` beside the executable.
 
 ## Modification History
-### Mod [10] — Update Button Moved to Header (2026-08-08)
+### Mod [10] — Update Button Moved to Header (2026-08-08) — released as v1.0.2
 - "🔄 Check for Updates" moved from the right panel (below Shell Integration) to the header, directly under the "Secure Your Files" subtitle.
 - Smaller button (font 9, height 22) to fit the title area.
 

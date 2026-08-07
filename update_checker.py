@@ -6,7 +6,7 @@ import shutil
 import tempfile
 import urllib.request
 
-APP_VERSION = "1.0.0"
+APP_VERSION = "1.0.1"
 GITHUB_REPO = "chamarawickramarathne-spec/locker_rop"
 RELEASE_API = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"
 USER_AGENT = "LockerPro-Updater"

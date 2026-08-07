@@ -5,7 +5,7 @@
 - **Entry point:** `folder_locker_gui.py`
 - **Core module:** `secure_lock.py` (CLI variant)
 - **Update module:** `update_checker.py`
-- **Current version:** 1.0.0 (Git tag: `v1.0.0`)
+- **Current version:** 1.0.1 (Git tag: `v1.0.1`)
 - **Repository:** https://github.com/chamarawickramarathne-spec/locker_rop
 - **Update delivery:** GitHub Releases (git tags) — auto-check on launch + manual button
 - **Encryption:** AES-256-GCM (PBKDF2-SHA256, 100k iters) with Fernet fallback
@@ -21,6 +21,11 @@
 - Log file: `locker_pro.log` beside the executable.
 
 ## Modification History
+### Mod [9] — Brand New App Icon + media/ Folder (2026-08-08) — released as v1.0.1
+- Generated `media/app_icon.ico` (16–256px) and `media/app_logo.png` (1024px) programmatically: navy rounded tile, blue→cyan gradient padlock, metallic shackle, keyhole, glow + gloss (palette from COLORS).
+- PyInstaller spec now embeds the icon (`icon='media/app_icon.ico'`); exe no longer uses the default bootloader icon.
+- `2607132059.jpeg` moved to `media/` (global rule: all media in `media/`). Spec `datas` + GUI logo loader updated with fallback chain.
+
 ### Mod [8] — v1.0.0 · Git-Based Auto-Update (2026-08-08)
 - New `update_checker.py`: APP_VERSION, GitHub `releases/latest` check, semver compare, `urllib` download with progress, elevated `updater.bat` (kill → swap exe → relaunch → self-delete).
 - GUI: version shown in subtitle; "Check for Updates" button; silent auto-check ~1.5s after launch; update dialog with release notes + progress bar.
@@ -55,5 +60,5 @@
 - Removed: Recent Folders, Browse button, Drag-and-Drop, history/recovery dialogs.
 
 ## Notes
-- Logo: `2607132059.jpeg` bundled via spec `datas`. Media folder not yet created — logo kept in root to preserve build datas path.
+- Media lives in `media/` (`app_icon.ico` for exe, `app_logo.png` + `2607132059.jpeg` bundled via spec `datas` and loaded by the GUI).
 - Backup files, test folders, and `Locker Pro - Sell/` are git-ignored.

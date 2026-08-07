@@ -10,6 +10,24 @@
 
 ---
 
+## New App Icon (2026-08-08) — released as v1.0.1
+### [9] Brand New App Icon + media/ Folder
+**Files changed:** `folder_locker_gui.py`, `folder_locker_gui.spec`, `2607132059.jpeg` (moved)
+
+**What changed:**
+- Replaced the default PyInstaller bootloader icon and the old in-app logo with a custom, programmatically rendered icon matching the app's COLORS palette:
+  - Dark navy rounded-square tile with a vertical gradient and a soft blue glow.
+  - Blue→cyan gradient padlock body, metallic silver-blue shackle with gloss highlight, navy keyhole.
+- New files in `media/`:
+  - `app_icon.ico` — multi-resolution (16, 24, 32, 48, 64, 128, 256 px) embedded into `dist/Locker Pro.exe` via spec `icon=`.
+  - `app_logo.png` — 1024 px in-app logo.
+  - `app_icon_256.png` — 256 px preview.
+- `2607132059.jpeg` moved to `media/` (global rule: all media files in a `media/` folder). Spec `datas` now bundles `media/app_logo.png` + `media/2607132059.jpeg`; GUI `load_application_logo()` loads `media/app_logo.png` first, falls back to the jpeg, then the 🔒 emoji.
+- `folder_locker_gui.spec` now passes `icon='media/app_icon.ico'` to the EXE step.
+
+**Build note:** Rebuilt with `python -m PyInstaller folder_locker_gui.spec --clean`; log confirmed `Copying icon to EXE`.
+---
+
 ## Update Feature (2026-08-08) — v1.0.0
 ### [8] Git-Based Auto-Update
 **Files changed:** `folder_locker_gui.py`, `update_checker.py` (new)

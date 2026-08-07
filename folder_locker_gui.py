@@ -922,9 +922,11 @@ class LockerFrame(ctk.CTkFrame):
 
     # ===== Logo Loading =====
     def load_application_logo(self):
-        """Dynamically loads the custom image with a theme-matching background"""
-        logo_path = resource_path("2607132059.jpeg")
-        if os.path.exists(logo_path):
+        """Dynamically loads the custom icon with a theme-matching background"""
+        candidates = [resource_path(os.path.join("media", "app_logo.png")),
+                      resource_path(os.path.join("media", "2607132059.jpeg"))]
+        logo_path = next((p for p in candidates if os.path.exists(p)), None)
+        if logo_path:
             try:
                 pil_img = Image.open(logo_path).convert("RGBA")
                 bg_hex = COLORS["logo_bg"].lstrip("#")

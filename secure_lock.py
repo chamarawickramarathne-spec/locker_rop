@@ -55,6 +55,7 @@ def generate_key_from_pin(pin: str, salt: bytes) -> bytes:
 # 2. තනි ෆයිල් එකක් Lock කරන කොටස
 def encrypt_file(file_path, pin):
     was_hidden = ensure_path_accessible(file_path)
+    timestamps = get_file_timestamps(file_path)
     try:
         salt = os.urandom(16)
         key = generate_key_from_pin(pin, salt)
@@ -72,11 +73,13 @@ def encrypt_file(file_path, pin):
     except Exception as e:
         print(f"❌ {file_path} Lock කිරීමට නොහැකි වුණා: {e}")
     finally:
+        set_file_timestamps(file_path, timestamps)
         restore_path_hidden(file_path, was_hidden)
 
 # 3. තනි ෆයිල් එකක් Unlock කරන කොටස
 def decrypt_file(file_path, pin):
     was_hidden = ensure_path_accessible(file_path)
+    timestamps = get_file_timestamps(file_path)
     try:
         with open(file_path, 'rb') as f:
             file_data = f.read()
@@ -100,9 +103,57 @@ def decrypt_file(file_path, pin):
     except Exception:
         print(f"❌ Wrong PIN or Corrupted file: {file_path}")
     finally:
+        set_file_timestamps(file_path, timestamps)
         restore_path_hidden(file_path, was_hidden)
 
 MAP_FILENAME = ".locker_names"
+
+# --- Lock-State Detection ---
+def is_folder_locked(folder_path):
+    return os.path.exists(os.path.join(folder_path, MAP_FILENAME))
+
+# --- NTFS Timestamp Preservation ---
+GENERIC_READ = 0x80000000
+GENERIC_WRITE = 0x40000000
+FILE_SHARE_READ = 0x00000001
+FILE_ATTRIBUTE_NORMAL = 0x80
+OPEN_EXISTING = 3
+OPEN_ALWAYS = 4
+
+def get_file_timestamps(file_path):
+    try:
+        h = ctypes.windll.kernel32.CreateFileW(
+            str(file_path), GENERIC_READ, FILE_SHARE_READ, None,
+            OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, None
+        )
+        if h == -1:
+            return None
+        ct = ctypes.wintypes.FILETIME()
+        at = ctypes.wintypes.FILETIME()
+        wt = ctypes.wintypes.FILETIME()
+        result = ctypes.windll.kernel32.GetFileTime(h, ctypes.byref(ct), ctypes.byref(at), ctypes.byref(wt))
+        ctypes.windll.kernel32.CloseHandle(h)
+        if result:
+            return (ct, at, wt)
+    except Exception:
+        pass
+    return None
+
+def set_file_timestamps(file_path, timestamps):
+    if not timestamps:
+        return
+    try:
+        h = ctypes.windll.kernel32.CreateFileW(
+            str(file_path), GENERIC_WRITE, 0, None,
+            OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, None
+        )
+        if h == -1:
+            return
+        ct, at, wt = timestamps
+        ctypes.windll.kernel32.SetFileTime(h, ctypes.byref(ct), ctypes.byref(at), ctypes.byref(wt))
+        ctypes.windll.kernel32.CloseHandle(h)
+    except Exception:
+        pass
 
 def rename_items_for_lock(folder_path, pin, selected_paths=None):
     all_items = []
@@ -206,6 +257,9 @@ def encrypt_folder(folder_path, pin):
     if not os.path.exists(folder_path):
         print("❌ මෙවැනි ෆෝල්ඩරයක් සොයාගත නොහැක!")
         return
+    if is_folder_locked(folder_path):
+        print("❌ මෙම ෆෝල්ඩරය දැනටමත් Lock කර ඇත!")
+        return
 
     print("\n--- ෆෝල්ඩරය Lock කිරීම ආරම්භ කලා ---")
     # os.walk මඟින් ෆෝල්ඩරය ඇතුළේ ඇති සියලුම ෆයිල්ස් එකින් එක ලබා ගනී
@@ -227,6 +281,9 @@ def encrypt_folder(folder_path, pin):
 def decrypt_folder(folder_path, pin):
     if not os.path.exists(folder_path):
         print("❌ මෙවැනි ෆෝල්ඩරයක් සොයාගත නොහැක!")
+        return
+    if not is_folder_locked(folder_path):
+        print("❌ මෙම ෆෝල්ඩරය Lock කර නැත!")
         return
 
     print("\n--- ෆෝල්ඩරය Unlock කිරීම ආරම්භ කලා ---")

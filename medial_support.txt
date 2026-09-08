@@ -19,6 +19,8 @@ Unlocking is just as simple: enter your PIN, and Locker Pro restores every file 
 
 Locker Pro also integrates directly into Windows: right-click any folder to lock or unlock it from the context menu. The dark, modern interface follows a clean card-based design with a brand-new custom app icon — a navy rounded tile with a glowing blue-to-cyan padlock — that is fast, keyboard friendly, and easy for anyone to use. And because your software should stay current, the "Check for Updates" button sits right in the header, so Locker Pro can fetch and install new versions in one click via Git-based release delivery.
 
+Locker Pro is smart about your data: it prevents accidental double-locking that could corrupt your files, and it preserves original file timestamps so your creation and modification dates stay intact through every lock and unlock cycle.
+
 Whether you want to protect documents, photos, financial records, or personal projects, Locker Pro keeps your world private — with security strong enough for sensitive data and a UI simple enough for everyone.
 
 ================================================================

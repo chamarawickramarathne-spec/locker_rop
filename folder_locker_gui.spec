@@ -5,7 +5,7 @@ a = Analysis(
     ['folder_locker_gui.py'],
     pathex=[],
     binaries=[],
-    datas=[('media/app_logo.png', 'media'), ('media/2607132059.jpeg', 'media')],
+    datas=[('media/app_logo.png', 'media')],
     hiddenimports=[],
     hookspath=[],
     hooksconfig={},

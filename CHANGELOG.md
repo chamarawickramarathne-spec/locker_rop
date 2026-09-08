@@ -1,12 +1,34 @@
 # Locker Pro - Development Memory
 
 ## Build Info
-- Last build date: 2026-08-08
+- Last build date: 2026-09-08
 - Build status: ✅ Successful (PyInstaller 6.21.0)
 - Python version: 3.14
 - Entry point: `folder_locker_gui.py`
 - PyInstaller spec: `folder_locker_gui.spec`
 - Output: `dist/Locker Pro.exe`
+
+---
+
+## Prevent Re-lock + Preserve Timestamps (2026-09-08) — released as v1.0.3
+### [11] Re-lock Prevention + File Timestamp Preservation
+**Files changed:** `folder_locker_gui.py`, `secure_lock.py`, `update_checker.py`, `folder_locker_gui.spec`, `medial_support.txt`, `AGENTS_PLAN.md`
+
+**Bug A — Re-locking already-locked folders:**
+- Added `is_folder_locked()` helper (checks for `.locker_names` existence) in both `folder_locker_gui.py` and `secure_lock.py`.
+- GUI: `start_lock_thread()` shows "already locked" warning and returns early; `start_unlock_thread()` shows "not locked" warning and returns early.
+- CLI: `encrypt_folder()` / `decrypt_folder()` print a message and return if the lock state is wrong.
+
+**Bug B — File metadata loss:**
+- `open(path, 'wb')` resets creation/modification/access times on Windows (CREATE_ALWAYS). NTFS timestamps are now saved via `GetFileTime` before writing and restored via `SetFileTime` after writing.
+- Added `get_file_timestamps()` / `set_file_timestamps()` Win32 helpers (same `ctypes.windll.kernel32` approach as the hidden-attribute helpers) in both files.
+- `encrypt_file()` / `decrypt_file()` in both files restore timestamps in a `finally` block.
+
+**Other:**
+- Version bumped to **1.0.3** in `update_checker.py`.
+- Removed `media/2607132059.jpeg` reference from `folder_locker_gui.spec` (file no longer exists) — spec `datas` now bundles only `media/app_logo.png`.
+- Env fix recorded in `AGENTS.md`: default `python` (C:\Python314) was missing `customtkinter` + `PIL`, causing PyInstaller to silently skip them (warn file: "missing module named customtkinter"). Installed via pip and rebuilt; check `warn-*.txt` for app deps after building.
+- EXE rebuilt: `python -m PyInstaller folder_locker_gui.spec --clean`
 
 ---
 

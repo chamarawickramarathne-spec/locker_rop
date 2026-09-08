@@ -67,6 +67,53 @@ def set_folder_and_subfolders_hidden(folder_path, hidden=True):
     for root, dirs, _ in os.walk(folder_path, onerror=lambda e: None):
         set_path_hidden(root, hidden=hidden)
 
+# --- Lock-State Detection ---
+def is_folder_locked(folder_path):
+    return os.path.exists(os.path.join(folder_path, MAP_FILENAME))
+
+# --- NTFS Timestamp Preservation ---
+GENERIC_READ = 0x80000000
+GENERIC_WRITE = 0x40000000
+FILE_SHARE_READ = 0x00000001
+FILE_ATTRIBUTE_NORMAL = 0x80
+OPEN_EXISTING = 3
+OPEN_ALWAYS = 4
+
+def get_file_timestamps(file_path):
+    try:
+        h = ctypes.windll.kernel32.CreateFileW(
+            str(file_path), GENERIC_READ, FILE_SHARE_READ, None,
+            OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, None
+        )
+        if h == -1:
+            return None
+        ct = ctypes.wintypes.FILETIME()
+        at = ctypes.wintypes.FILETIME()
+        wt = ctypes.wintypes.FILETIME()
+        result = ctypes.windll.kernel32.GetFileTime(h, ctypes.byref(ct), ctypes.byref(at), ctypes.byref(wt))
+        ctypes.windll.kernel32.CloseHandle(h)
+        if result:
+            return (ct, at, wt)
+    except Exception:
+        pass
+    return None
+
+def set_file_timestamps(file_path, timestamps):
+    if not timestamps:
+        return
+    try:
+        h = ctypes.windll.kernel32.CreateFileW(
+            str(file_path), GENERIC_WRITE, 0, None,
+            OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, None
+        )
+        if h == -1:
+            return
+        ct, at, wt = timestamps
+        ctypes.windll.kernel32.SetFileTime(h, ctypes.byref(ct), ctypes.byref(at), ctypes.byref(wt))
+        ctypes.windll.kernel32.CloseHandle(h)
+    except Exception:
+        pass
+
 # --- Color Theme: Matched to Logo Palette ---
 # Extracted from 2607132059.jpeg: dark navy base + bright blue accents
 COLORS = {
@@ -98,6 +145,7 @@ def generate_key_from_pin(pin: str, salt: bytes) -> bytes:
 
 def encrypt_file(file_path, pin):
     was_hidden = ensure_path_accessible(file_path)
+    timestamps = get_file_timestamps(file_path)
     try:
         salt = os.urandom(16)
         key = generate_key_from_pin(pin, salt)
@@ -107,10 +155,12 @@ def encrypt_file(file_path, pin):
         ciphertext = aesgcm.encrypt(nonce, data, None)
         with open(file_path, 'wb') as f: f.write(salt + nonce + ciphertext)
     finally:
+        set_file_timestamps(file_path, timestamps)
         restore_path_hidden(file_path, was_hidden)
 
 def decrypt_file(file_path, pin):
     was_hidden = ensure_path_accessible(file_path)
+    timestamps = get_file_timestamps(file_path)
     try:
         with open(file_path, 'rb') as f: file_data = f.read()
         salt = file_data[:16]
@@ -126,6 +176,7 @@ def decrypt_file(file_path, pin):
             decrypted_data = fernet.decrypt(file_data[16:])
         with open(file_path, 'wb') as f: f.write(decrypted_data)
     finally:
+        set_file_timestamps(file_path, timestamps)
         restore_path_hidden(file_path, was_hidden)
 
 MAP_FILENAME = ".locker_names"
@@ -984,6 +1035,9 @@ class LockerFrame(ctk.CTkFrame):
         if not os.path.isdir(folder_path):
             self.show_notification("Selected path is not a valid folder!", "warning")
             return
+        if is_folder_locked(folder_path):
+            self.show_notification("This folder is already locked!", "warning")
+            return
         threading.Thread(target=self.bg_lock_worker, args=(folder_path, pin)).start()
 
     def bg_lock_worker(self, folder_path, pin):
@@ -1046,6 +1100,9 @@ class LockerFrame(ctk.CTkFrame):
             return
         if not os.path.isdir(folder_path):
             self.show_notification("Selected path is not a valid folder!", "warning")
+            return
+        if not is_folder_locked(folder_path):
+            self.show_notification("This folder is not locked.", "warning")
             return
         threading.Thread(target=self.bg_unlock_worker, args=(folder_path, pin)).start()
 

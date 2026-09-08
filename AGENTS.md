@@ -25,6 +25,15 @@
 - "🔄 Check for Updates" moved from the right panel (below Shell Integration) to the header, directly under the "Secure Your Files" subtitle.
 - Smaller button (font 9, height 22) to fit the title area.
 
+### Mod [11] — Prevent Re-lock + Preserve File Timestamps (2026-09-08)
+- **Bug A fix:** `is_folder_locked()` helper checks `.locker_names` existence before lock/unlock.
+- GUI: `start_lock_thread()` shows "already locked" warning and returns early.
+- GUI: `start_unlock_thread()` shows "not locked" warning and returns early.
+- CLI: `encrypt_folder()` / `decrypt_folder()` print message and return if wrong state.
+- **Bug B fix:** NTFS timestamps saved via `GetFileTime` before write, restored via `SetFileTime` after.
+- Helpers: `get_file_timestamps()` / `set_file_timestamps()` in both `folder_locker_gui.py` and `secure_lock.py`.
+- `encrypt_file()` / `decrypt_file()` in both files now preserve creation, access, and write timestamps.
+
 ### Mod [9] — Brand New App Icon + media/ Folder (2026-08-08) — released as v1.0.1
 - Generated `media/app_icon.ico` (16–256px) and `media/app_logo.png` (1024px) programmatically: navy rounded tile, blue→cyan gradient padlock, metallic shackle, keyhole, glow + gloss (palette from COLORS).
 - PyInstaller spec now embeds the icon (`icon='media/app_icon.ico'`); exe no longer uses the default bootloader icon.
@@ -66,3 +75,4 @@
 ## Notes
 - Media lives in `media/` (`app_icon.ico` for exe, `app_logo.png` + `2607132059.jpeg` bundled via spec `datas` and loaded by the GUI).
 - Backup files, test folders, and `Locker Pro - Sell/` are git-ignored.
+- **Env note (2026-09-08):** the default `python` (C:\Python314) was missing `customtkinter` + `PIL`; PyInstaller builds silently skipped them (warn file: "missing module named customtkinter") producing a broken exe. Installed `python -m pip install customtkinter pillow` and rebuilt. Always check `warn-*.txt` for "missing module named" of app deps after building. The full dev env also exists at `py -3.14` (pythoncore-3.14-64).
